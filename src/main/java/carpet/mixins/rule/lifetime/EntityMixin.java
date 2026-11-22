@@ -75,14 +75,17 @@ public abstract class EntityMixin implements EntityF {
         }
     }
 
-    @Inject(method = "tickVoid", at = @At("HEAD"))
+    @Inject(method = "voidTick", at = @At("HEAD"))
     private void recordVoidRemoval(CallbackInfo ci) {
         this.recordRemoval(LiteralRemovalReason.VOID);
     }
 
     @WrapOperation(
             method = "dropItem(Lnet/minecraft/item/ItemStack;F)Lnet/minecraft/entity/ItemEntity;",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z"
+            )
     )
     private boolean recordItemDropSpawning(World world, Entity entity, Operation<Boolean> original) {
         ((EntityF) entity).recordSpawning(new MobDropSpawningReason(((Entity) (Object) this).getClass()));
@@ -90,8 +93,11 @@ public abstract class EntityMixin implements EntityF {
     }
 
     @WrapOperation(
-            method = "teleportToDimension",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/world/ServerWorld;addEntity(Lnet/minecraft/entity/Entity;)Z")
+            method = "changeDimension",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/server/world/ServerWorld;addEntity(Lnet/minecraft/entity/Entity;)Z"
+            )
     )
     private boolean recordTransDimension(ServerWorld serverWorld2, Entity entity, Operation<Boolean> original) {
         this.recordRemoval(new TransDimensionRemovalReason(serverWorld2.dimension.getType()));
@@ -126,7 +132,7 @@ public abstract class EntityMixin implements EntityF {
                 return;
             }
             this.recordedSpawning = true;
-            this.spawningPos = ((Entity) (Object) this).getSourcePos();
+            this.spawningPos = ((Entity) (Object) this).getCommandSourcePos();
             ((ServerWorldF) this.world).getLifeTimeWorldTracker().onEntitySpawn((Entity) (Object) this, reason);
         }
     }
@@ -135,7 +141,7 @@ public abstract class EntityMixin implements EntityF {
     public void recordRemoval(RemovalReason reason) {
         if (this.doLifeTimeTracking && this.recordedSpawning && this.spawningPos != null && !this.recordedRemoval) {
             this.recordedRemoval = true;
-            this.removalPos = ((Entity) (Object) this).getSourcePos();
+            this.removalPos = ((Entity) (Object) this).getCommandSourcePos();
             ((ServerWorldF) this.world).getLifeTimeWorldTracker().onEntityRemove((Entity) (Object) this, reason);
         }
     }

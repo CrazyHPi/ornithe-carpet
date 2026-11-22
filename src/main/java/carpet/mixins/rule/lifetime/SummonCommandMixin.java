@@ -13,7 +13,10 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class SummonCommandMixin {
     @WrapOperation(
             method = "run",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;refreshPositionAndAngles(DDDFF)V")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/entity/Entity;setPositionAndAngles(DDDFF)V"
+            )
     )
     private void recordSummon(Entity entity, double x, double y, double z, float yaw, float pitch, Operation<Void> original) {
         original.call(entity, x, y, z, yaw, pitch);

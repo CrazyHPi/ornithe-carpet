@@ -13,8 +13,8 @@ import carpet.utils.Messenger;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.ExperienceOrbEntity;
 import net.minecraft.entity.ItemEntity;
-import net.minecraft.entity.XpOrbEntity;
 import net.minecraft.server.command.source.CommandSource;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.ClickEvent;
@@ -48,7 +48,7 @@ public class LifeTimeWorldTracker {
                 if (entity instanceof ItemEntity) {
                     return new ItemTrackedData();
                 }
-                if (entity instanceof XpOrbEntity) {
+                if (entity instanceof ExperienceOrbEntity) {
                     return new ExperienceOrbTrackedData();
                 }
                 return new BasicTrackedData();

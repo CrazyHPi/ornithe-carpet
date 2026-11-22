@@ -15,14 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
-    @Inject(method = "onKilled", at = @At("HEAD"))
+    @Inject(method = "die", at = @At("HEAD"))
     private void recordDeathSource(DamageSource source, CallbackInfo ci) {
         ((EntityF) this).setDeathDamageSource(source);
     }
 
     @WrapOperation(
             method = "tickPostDeath",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z"
+            )
     )
     private boolean recordXpOrbSpawning(World world, Entity entity, Operation<Boolean> original) {
         ((EntityF) entity).recordSpawning(new MobDropSpawningReason(((Entity) (Object) this).getClass()));

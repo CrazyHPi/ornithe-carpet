@@ -34,7 +34,7 @@ public class EntityFilter implements Predicate<Entity> {
         }
         String s = matcher.group(1);
         Map<String, String> params = TargetSelectorA.invokeParseArgs(matcher.group(2));
-        this.anchorPos = TargetSelectorA.invokeParsePos(params, sender.getSourcePos());
+        this.anchorPos = TargetSelectorA.invokeParsePos(params, sender.getCommandSourcePos());
 
         List<Predicate<Entity>> allPredicates = Lists.newArrayList();
         allPredicates.addAll(TargetSelectorA.invokeGetTypePredicates(params, s));
@@ -65,7 +65,7 @@ public class EntityFilter implements Predicate<Entity> {
                 Messenger.s(this.token),
                 Messenger.c(
                         "w Dimension: ",
-                        TextUtil.getDimensionNameText(this.serverCommandSource.getSourceWorld().dimension.getType()),
+                        TextUtil.getDimensionNameText(this.serverCommandSource.getCommandSourceWorld().dimension.getType()),
                         String.format("w \nAnchor Pos: %s", this.getAnchorPos())
                 ),
                 new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, this.token)

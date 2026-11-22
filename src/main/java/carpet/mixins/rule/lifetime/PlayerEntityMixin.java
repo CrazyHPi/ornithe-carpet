@@ -14,8 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin {
     @Inject(
-            method = "spawnDroppedItem",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z")
+            method = "spawnItem",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z"
+            )
     )
     private void recordDropSpawning(ItemEntity stack, CallbackInfoReturnable<ItemStack> cir) {
         ((EntityF) stack).recordSpawning(new MobDropSpawningReason(((Entity) (Object) this).getClass()));

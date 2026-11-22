@@ -2,8 +2,8 @@ package carpet.helpers.lifetime.utils;
 
 import net.minecraft.entity.Entities;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.ExperienceOrbEntity;
 import net.minecraft.entity.ItemEntity;
-import net.minecraft.entity.XpOrbEntity;
 import net.minecraft.entity.living.mob.MobEntity;
 import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.resource.Identifier;
@@ -12,7 +12,7 @@ import java.util.Optional;
 
 public class LifeTimeTrackerUtil {
     public static boolean isTrackedEntity(Entity entity) {
-        return entity instanceof MobEntity || entity instanceof ItemEntity || entity instanceof XpOrbEntity;
+        return entity instanceof MobEntity || entity instanceof ItemEntity || entity instanceof ExperienceOrbEntity;
     }
 
     public static String getEntityTypeDescriptor(Class<? extends Entity> entityType) {

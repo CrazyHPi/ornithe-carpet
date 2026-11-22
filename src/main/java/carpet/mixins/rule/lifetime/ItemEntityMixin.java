@@ -24,19 +24,25 @@ public abstract class ItemEntityMixin {
     }
 
     @Inject(
-            method = "damage",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ItemEntity;remove()V")
+            method = "takeDamage",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/entity/ItemEntity;remove()V"
+            )
     )
     private void recordDeathSource(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         ((EntityF) this).setDeathDamageSource(source);
     }
 
     @Inject(
-            method = "canStack",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ItemEntity;remove()V")
+            method = "mergeWith",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/entity/ItemEntity;remove()V"
+            )
     )
     private void recordMerge(ItemEntity item, CallbackInfoReturnable<Boolean> cir) {
-        ItemStack stack = ((ItemEntity) (Object) this).getItemStack();
+        ItemStack stack = ((ItemEntity) (Object) this).getItem();
         int count = stack.getSize();
         stack.setSize(0);
         ((EntityF) this).recordRemoval(LiteralRemovalReason.MERGE);

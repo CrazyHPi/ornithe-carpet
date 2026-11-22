@@ -13,8 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(HopperBlockEntity.class)
 public abstract class HopperBlockEntityMixin {
     @Inject(
-            method = "pickUpItems",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ItemEntity;remove()V")
+            method = "pickUpItem",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/entity/ItemEntity;remove()V"
+            )
     )
     private static void recordHopperPickup(Inventory inventory, Inventory hopper, ItemEntity items, CallbackInfoReturnable<Boolean> cir) {
         ((EntityF) items).recordRemoval(LiteralRemovalReason.HOPPER);

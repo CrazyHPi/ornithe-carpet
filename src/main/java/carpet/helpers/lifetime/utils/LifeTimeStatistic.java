@@ -37,7 +37,7 @@ public class LifeTimeStatistic {
         long time = ((EntityF) entity).getLifeTime();
         this.count++;
         this.timeSum += time;
-        StatisticElement element = new StatisticElement(time, entity.getSourceWorld().dimension.getType(), ((EntityF) entity).getSpawningPosition(), ((EntityF) entity).getRemovalPosition());
+        StatisticElement element = new StatisticElement(time, entity.getCommandSourceWorld().dimension.getType(), ((EntityF) entity).getSpawningPosition(), ((EntityF) entity).getRemovalPosition());
         if (time < this.minTimeElement.time) {
             this.minTimeElement = element;
         }

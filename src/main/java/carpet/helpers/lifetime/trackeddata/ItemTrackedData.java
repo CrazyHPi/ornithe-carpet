@@ -6,7 +6,7 @@ import net.minecraft.entity.ItemEntity;
 public class ItemTrackedData extends ExtraCountTrackedData {
     @Override
     protected long getExtraCount(Entity entity) {
-        return entity instanceof ItemEntity ? ((ItemEntity) entity).getItemStack().getSize() : 0L;
+        return entity instanceof ItemEntity ? ((ItemEntity) entity).getItem().getSize() : 0L;
     }
 
     @Override

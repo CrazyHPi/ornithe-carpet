@@ -13,8 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(Block.class)
 public abstract class BlockMixin {
     @WrapOperation(
-            method = "dropItems(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/item/ItemStack;)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z")
+            method = "dropItem(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/item/ItemStack;)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/World;addEntity(Lnet/minecraft/entity/Entity;)Z"
+            )
     )
     private static boolean recordBlockDrop(World world, Entity entity, Operation<Boolean> original) {
         ((EntityF) entity).recordSpawning(LiteralSpawningReason.BLOCK_DROP);

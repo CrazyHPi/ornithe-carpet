@@ -2,7 +2,7 @@ package carpet.mixins.rule.lifetime;
 
 import carpet.fakes.EntityF;
 import carpet.helpers.lifetime.removal.LiteralRemovalReason;
-import net.minecraft.entity.living.mob.GhastEntity;
+import net.minecraft.entity.living.mob.monster.GhastEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -12,7 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GhastEntityMixin {
     @Inject(
             method = "tick",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/mob/GhastEntity;remove()V")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/entity/living/mob/monster/GhastEntity;remove()V"
+            )
     )
     private void recordDifficultyDespawn(CallbackInfo ci) {
         ((EntityF) this).recordRemoval(LiteralRemovalReason.DESPAWN_DIFFICULTY);
