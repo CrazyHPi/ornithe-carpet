@@ -116,6 +116,7 @@
     "tick.superhot.ServerPlayNetworkHandlerMixin"
   ],
   "client": [
+    "command.playerCommand.MinecraftMixin",
     "lifecycle.client.IntegratedServerMixin",
     "lifecycle.client.MainMixin",
     "log.framework.client.GameGuiMixin",

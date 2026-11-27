@@ -14,16 +14,21 @@ public abstract class MinecraftServerMixin {
     @Shadow
     private PlayerManager playerManager;
 
+    @Shadow
+    public abstract boolean isDedicated();
+
     @Inject(
-            method = "shutdown",
+            method = "run",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/server/PlayerManager;saveAll()V"
+                    target = "Lnet/minecraft/server/MinecraftServer;shutdown()V"
             )
     )
     private void savingFakePlayers(CallbackInfo ci) {
-        ((PlayerManagerF) playerManager).removeBotTeam();
-        ((PlayerManagerF) playerManager).storeFakePlayerData();
+        if (this.isDedicated()) {
+            ((PlayerManagerF) playerManager).removeBotTeam();
+            ((PlayerManagerF) playerManager).storeFakePlayerData();
+        }
     }
 
     @Inject(

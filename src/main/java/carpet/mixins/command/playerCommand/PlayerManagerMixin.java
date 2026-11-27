@@ -1,7 +1,6 @@
 package carpet.mixins.command.playerCommand;
 
 import carpet.CarpetServer;
-import carpet.CarpetSettings;
 import carpet.fakes.PlayerManagerF;
 import carpet.patches.ServerPlayNetworkHandlerFake;
 import carpet.patches.ServerPlayerEntityFake;
@@ -45,12 +44,8 @@ public abstract class PlayerManagerMixin implements PlayerManagerF {
     @Override
     public void storeFakePlayerData() {
         ArrayList<String> list = new ArrayList<>();
-        if(!CarpetSettings.reloadFakePlayers){
-            CarpetServer.saveBots(server, list);
-            return;
-        }
         for (ServerPlayerEntity p : players) {
-            if(p instanceof ServerPlayerEntityFake){
+            if (p instanceof ServerPlayerEntityFake) {
                 list.add(ServerPlayerEntityFake.getInfo(p));
             }
         }

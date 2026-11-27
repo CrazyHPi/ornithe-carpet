@@ -135,6 +135,10 @@ public class CarpetServer {
     }
 
     public static void loadBots(MinecraftServer server) {
+        if (!CarpetSettings.reloadFakePlayers) {
+            return;
+        }
+
         File settings_file = server.getWorldStorageSource().getFile(server.getWorldSaveName(), "bot.conf");
         if (!settings_file.isFile()) {
             return;
