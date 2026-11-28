@@ -6,11 +6,7 @@ import carpet.api.settings.Validator;
 import carpet.api.settings.Validators;
 import carpet.utils.Messenger;
 import carpet.utils.Translations;
-import carpet.validators.ChunkMapCrashFixModifier;
-import carpet.validators.IFModifier;
-import carpet.validators.ITTModifier;
-import carpet.validators.RPModifier;
-import carpet.validators.ViewDistanceModifier;
+import carpet.validators.*;
 import net.minecraft.server.command.source.CommandSource;
 import org.jetbrains.annotations.Nullable;
 
@@ -328,6 +324,19 @@ public class CarpetSettings {
             categories = CREATIVE
     )
     public static boolean ignoreEntityWhenPlacing = false;
+
+    @Rule(
+            desc = "Changes size of spawn chunks",
+            extra = {
+                    "Defines new spawn chunk radius",
+                    "setting it to 0 - disables spawn chunks"
+            },
+            categories = CREATIVE,
+            options = {"0", "8"},
+            validators = SpawnChunkModifier.class
+    )
+    public static int spawnChunksSize = 8;
+
 
     /*
          _____                         _
