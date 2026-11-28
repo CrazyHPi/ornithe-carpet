@@ -323,6 +323,12 @@ public class CarpetSettings {
     )
     public static int viewDistance = 0;
 
+    @Rule(
+            desc = "Allows players to place blocks inside entity's.",
+            categories = CREATIVE
+    )
+    public static boolean ignoreEntityWhenPlacing = false;
+
     /*
          _____                         _
         |_   _|__      __  ___   __ _ | | __

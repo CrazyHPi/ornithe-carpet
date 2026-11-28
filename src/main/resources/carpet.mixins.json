@@ -76,6 +76,7 @@
     "rule.flippinCactus.ServerPlayerInteractionManagerMixin",
     "rule.hopperCounter.HopperBlockEntityMixin",
     "rule.hopperCounter.ItemEntityMixin",
+    "rule.ignoreEntityWhenPlacing.WorldMixin",
     "rule.maxEntityCollisions.LivingEntityMixin",
     "rule.miningGhostBlocks.ServerPlayerInteractionManagerMixin",
     "rule.missingTools.HoeItemMixin",
