@@ -57,6 +57,7 @@
     "rule.creativeNoClip.EndGatewayBlockEntityMixin",
     "rule.creativeNoClip.PlayerEntityMixin",
     "rule.creativeNoClip.ServerPlayNetworkHandlerMixin",
+    "rule.dimensionLoading.ServerWorldMixin",
     "rule.elytraCheckFix.ServerPlayNetworkHandlerMixin",
     "rule.explosionNoBlockDamage.ExplosionMixin",
     "rule.fillLimit.CloneCommandMixin",

@@ -467,6 +467,12 @@ public class CarpetSettings {
         categories = {SURVIVAL, FEATURE})
     public static boolean missingTools = false;
 
+    @Rule(
+            desc = "Removes the dimension loading where after 300 gameticks all entitys freeze without players.",
+            categories = FEATURE
+    )
+    public static boolean dimensionLoading = false;
+
     /*
        ____                                          _
       / ___|___  _ __ ___  _ __ ___   __ _ _ __   __| |
