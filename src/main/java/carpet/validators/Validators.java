@@ -1,6 +1,9 @@
-package carpet.api.settings;
+package carpet.validators;
 
 import carpet.CarpetSettings;
+import carpet.api.settings.CarpetRule;
+import carpet.api.settings.Rule;
+import carpet.api.settings.Validator;
 import carpet.utils.Messenger;
 import carpet.utils.Translations;
 import net.minecraft.server.command.source.CommandSource;

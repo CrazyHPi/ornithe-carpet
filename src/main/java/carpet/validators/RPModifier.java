@@ -1,6 +1,5 @@
 package carpet.validators;
 
-import carpet.api.settings.Validators;
 import carpet.mixins.accessor.RedstoneWireBlockA;
 import net.minecraft.block.Blocks;
 

@@ -1,8 +1,7 @@
 package carpet.validators;
 
-import carpet.api.settings.Validators;
-import carpet.mixins.accessor.WorldA;
 import carpet.CarpetServer;
+import carpet.mixins.accessor.WorldA;
 
 public class ITTModifier extends Validators.SideEffectValidator<String> {
     @Override

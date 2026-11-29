@@ -1,6 +1,5 @@
 package carpet.validators;
 
-import carpet.api.settings.Validators;
 import net.minecraft.block.FallingBlock;
 
 public class IFModifier extends Validators.SideEffectValidator<Boolean> {

@@ -1,9 +1,8 @@
 package carpet.validators;
 
-import carpet.api.settings.Validators;
+import carpet.CarpetServer;
 import carpet.mixins.accessor.ChunkMapA;
 import carpet.mixins.accessor.ServerWorldA;
-import carpet.CarpetServer;
 import com.google.common.collect.Sets;
 import net.minecraft.server.ChunkHolder;
 import net.minecraft.server.ChunkMap;
