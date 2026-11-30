@@ -6,6 +6,7 @@ import carpet.log.framework.HudController;
 import carpet.log.framework.LoggerRegistry;
 import carpet.network.ServerNetworkHandler;
 import carpet.patches.ServerPlayerEntityFake;
+import carpet.validators.Callbacks;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.handler.CommandRegistry;
@@ -45,6 +46,7 @@ public class CarpetServer {
     public static void onGameStarted() {
         settingsManager = new SettingsManager(SharedConstants.carpetVersion, "carpet", "Carpet Mod");
         settingsManager.parseSettingsClass(CarpetSettings.class);
+        Callbacks.registerObserver(settingsManager);
         extensions.forEach(CarpetExtension::onGameStarted);
     }
 
