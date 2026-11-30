@@ -151,9 +151,9 @@ public class ParsedRule<T> implements CarpetRule<T>, Comparable<ParsedRule<?>> {
                 ? getTranslationArray(extraPrefix) : this.extraInfo;
 
         return extraLines
-            .stream()
-            .map(str -> Messenger.c("g " + str))
-            .collect(Collectors.toList());
+                .stream()
+                .map(str -> Messenger.c("g " + str))
+                .collect(Collectors.toList());
     }
 
     private List<String> getTranslationArray(String prefix) {
@@ -240,6 +240,7 @@ public class ParsedRule<T> implements CarpetRule<T>, Comparable<ParsedRule<?>> {
             }
             if (source != null) settingsManager().notifyRuleChanged(source, this, userInput);
         }
+        if (source != null) settingsManager().notifyRuleSet(source, this, userInput);
     }
 
     @Override

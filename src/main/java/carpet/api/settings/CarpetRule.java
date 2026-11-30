@@ -101,9 +101,12 @@ public interface CarpetRule<T> {
      * immutable.</p>
      *
      * <p>Implementations of this method must notify their {@link SettingsManager} by calling
-     * {@link SettingsManager#notifyRuleChanged(CommandSource, CarpetRule, String)}, who is responsible for notifying the
-     * {@link carpet.network.ServerNetworkHandler} (if the rule isn't restricted from being synchronized with clients) and other rule observers like the Scarpet
-     * event, in case the value of the rule was changed because of the invocation.</p>
+     * {@link SettingsManager#notifyRuleSet(CommandSource, CarpetRule, String)} on every successful invocation for
+     * which a {@code source} was provided, and additionally
+     * {@link SettingsManager#notifyRuleChanged(CommandSource, CarpetRule, String)} if the value of the rule was
+     * changed because of the invocation. The latter is responsible for notifying the
+     * {@link carpet.network.ServerNetworkHandler} (if the rule isn't restricted from being synchronized with clients)
+     * and other rule observers like the Scarpet event.</p>
      *
      * <p>This method must not throw any exception other than the documented {@link InvalidRuleValueException}.</p>
      *

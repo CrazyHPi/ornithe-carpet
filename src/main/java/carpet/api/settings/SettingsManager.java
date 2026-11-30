@@ -1,9 +1,9 @@
 package carpet.api.settings;
 
+import carpet.CarpetSettings;
 import carpet.SharedConstants;
 import carpet.commands.CarpetAbstractCommand;
 import carpet.network.ServerNetworkHandler;
-import carpet.CarpetSettings;
 import carpet.utils.Messenger;
 import carpet.utils.TranslationKeys;
 import carpet.utils.Translations;
@@ -40,6 +40,7 @@ public class SettingsManager {
     private boolean locked;
     private MinecraftServer server;
     private final List<RuleObserver> observers = new ArrayList<>();
+    private final List<RuleObserver> ruleSetObservers = new ArrayList<>();
     private static final List<RuleObserver> staticObservers = new ArrayList<>();
 
     /**
@@ -79,6 +80,27 @@ public class SettingsManager {
         this.version = version;
         this.identifier = identifier;
         this.fancyName = fancyName;
+    }
+
+    /**
+     * <p>Registers a {@link RuleObserver} to be notified whenever a rule in this {@link SettingsManager} is set,
+     * regardless of whether the rule's value actually changed.</p>
+     *
+     * <p>Observers registered here are called after the set attempt has been processed, so the rule's value
+     * (as returned by {@link CarpetRule#value() rule.value()}) is already the one that was set. Unlike observers
+     * registered with {@link #registerRuleObserver(RuleObserver)}, which are only notified when the value actually
+     * changes, these are notified on every successful set attempt, including ones that set the rule to its
+     * current value.</p>
+     *
+     * <p>Set attempts rejected by a {@link Validator} do not notify these observers.</p>
+     *
+     * @param observer A {@link RuleObserver} that will be called with the used {@link CommandSource} and the
+     *                 {@link CarpetRule} that was set
+     * @see #registerRuleObserver(RuleObserver)
+     * @see #notifyRuleSet(CommandSource, CarpetRule, String)
+     */
+    public void registerRuleSetObserver(RuleObserver observer) {
+        this.ruleSetObservers.add(observer);
     }
 
     /**
@@ -190,6 +212,41 @@ public class SettingsManager {
         rules.put(rule.name(), rule);
     }
 
+    /**
+     * <p>Notifies the {@link RuleObserver}s registered with {@link #registerRuleSetObserver(RuleObserver)} that
+     * the given {@link CarpetRule} has been set.</p>
+     *
+     * <p>This is called by {@link CarpetRule#set(CommandSource, Object)} implementations after the set attempt has
+     * been processed, so {@link CarpetRule#value() rule.value()} already returns the value that was set. Unlike
+     * {@link #notifyRuleChanged(CommandSource, CarpetRule, String)}, it is called on every successful set attempt,
+     * even if the new value is equal to the previous one.</p>
+     *
+     * @param source    The {@link CommandSource} that originated the set, used to notify it about further messages
+     * @param rule      The {@link CarpetRule} that was set
+     * @param userInput The {@link String} that the user entered when setting the rule
+     * @see #registerRuleSetObserver(RuleObserver)
+     * @see #notifyRuleChanged(CommandSource, CarpetRule, String)
+     */
+    public void notifyRuleSet(CommandSource source, CarpetRule<?> rule, String userInput) {
+        ruleSetObservers.forEach(observer -> observer.ruleChanged(source, rule, userInput));
+    }
+
+    /**
+     * <p>Notifies all {@link RuleObserver}s registered with {@link #registerRuleObserver(RuleObserver)} on this
+     * {@link SettingsManager} and with {@link #registerGlobalRuleObserver(RuleObserver)} that the given
+     * {@link CarpetRule}'s value has changed, and synchronizes the new value with connected clients.</p>
+     *
+     * <p>This is called by {@link CarpetRule#set(CommandSource, Object)} implementations after the rule's value has
+     * already been updated, and only when the value actually changed. To observe every set attempt, including ones
+     * that leave the value unchanged, use {@link #registerRuleSetObserver(RuleObserver)}.</p>
+     *
+     * @param source    The {@link CommandSource} that originated this change, used to notify it about further messages
+     * @param rule      The {@link CarpetRule} that changed
+     * @param userInput The {@link String} that the user entered when changing the rule
+     * @see #registerRuleObserver(RuleObserver)
+     * @see #registerGlobalRuleObserver(RuleObserver)
+     * @see #notifyRuleSet(CommandSource, CarpetRule, String)
+     */
     public void notifyRuleChanged(CommandSource source, CarpetRule<?> rule, String userInput) {
         observers.forEach(observer -> observer.ruleChanged(source, rule, userInput));
         staticObservers.forEach(observer -> observer.ruleChanged(source, rule, userInput));
