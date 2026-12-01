@@ -3,7 +3,6 @@ package carpet.api.settings;
 import carpet.utils.Messenger;
 import carpet.utils.TranslationKeys;
 import carpet.utils.Translations;
-import carpet.validators.Validators;
 import net.minecraft.server.command.source.CommandSource;
 import net.minecraft.text.Text;
 import org.apache.commons.lang3.ClassUtils;
