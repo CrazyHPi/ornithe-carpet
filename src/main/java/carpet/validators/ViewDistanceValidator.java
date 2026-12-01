@@ -5,10 +5,9 @@ import carpet.api.settings.Validator;
 import carpet.utils.Messenger;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.source.CommandSource;
-import net.minecraft.server.dedicated.DedicatedServer;
 import org.jetbrains.annotations.Nullable;
 
-public class ViewDistanceModifier extends Validator<Integer> {
+public class ViewDistanceValidator extends Validator<Integer> {
 
     @Override
     public Integer validate(@Nullable CommandSource source, CarpetRule<Integer> changingRule, Integer newValue, String userInput) {
@@ -22,10 +21,6 @@ public class ViewDistanceModifier extends Validator<Integer> {
 
         MinecraftServer server = source.getServer();
         if (server != null && server.isDedicated()) {
-            int vd = (newValue >= 2) ? newValue: ((DedicatedServer) server).getIntProperty("view-distance", 10);
-            if (vd != server.getPlayerManager().getViewDistance()) {
-                server.getPlayerManager().updateViewDistance(vd);
-            }
             return newValue;
         } else {
             Messenger.m(source, "r view distance can only be changed on a server");

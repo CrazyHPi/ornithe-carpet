@@ -5,9 +5,9 @@ import carpet.api.settings.Rule;
 import carpet.api.settings.Validator;
 import carpet.utils.Messenger;
 import carpet.utils.Translations;
-import carpet.validators.*;
+import carpet.validators.Validators;
+import carpet.validators.ViewDistanceValidator;
 import net.minecraft.server.command.source.CommandSource;
-import org.jetbrains.annotations.Nullable;
 
 import static carpet.api.settings.RuleCategory.*;
 
@@ -237,25 +237,22 @@ public class CarpetSettings {
     public static boolean asyncPacketSyncing = false;
 
     @Rule(desc = "Chunk map no longer throws a possible CME with an async line running - infamous 8001gt crash",
-            categories = {CREATIVE, POPULATION, TWEAK},
-            validators = ChunkMapCrashFixModifier.class)
+            categories = {CREATIVE, POPULATION, TWEAK})
     public static boolean fixAsyncChunkMapCrash = false;
 
     @Rule(desc = "Instant fall, the global flag turned on by suppression any part of a population",
-            categories = {CREATIVE, POPULATION},
-            validators = IFModifier.class)
+            categories = {CREATIVE, POPULATION})
     public static boolean instantFall = false;
 
     @Rule(desc = "Instant tile ticks, the dimensional flag turned on by suppressing a populating liquid pocket",
             categories = {CREATIVE, POPULATION},
-            validators = ITTModifier.class,
+            strict = true,
             options = {"none", "overworld_false", "overworld_true", "nether_false", "nether_true",
-                    "end_false", "end_true"})
+                    "end_false", "end_true", "all_true", "all_false"})
     public static String instantTileTicks = "none";
 
     @Rule(desc = "Redstone power, the global flag turned off by suppressing a population caused by an RS dust power check",
-            categories = {CREATIVE, POPULATION},
-            validators = RPModifier.class)
+            categories = {CREATIVE, POPULATION})
     public static boolean redstonePower = true;
 
 
@@ -314,7 +311,7 @@ public class CarpetSettings {
             extra = "Set to 0 to not override the value in server settings",
             categories = CREATIVE,
             options = {"0", "10", "12", "16", "32", "64"},
-            validators = ViewDistanceModifier.class
+            validators = ViewDistanceValidator.class
     )
     public static int viewDistance = 0;
 
@@ -332,7 +329,7 @@ public class CarpetSettings {
             },
             categories = CREATIVE,
             options = {"0", "8"},
-            validators = SpawnChunkModifier.class
+            validators = Validators.NonNegativeNumber.class
     )
     public static int spawnChunksSize = 8;
 
@@ -451,18 +448,9 @@ public class CarpetSettings {
             desc = "HUD update interval",
             categories = FEATURE,
             options = {"1", "5", "20", "100"},
-            validators = HUDUpdateIntervalValidator.class
+            validators = Validators.PositiveIn10Bits.class
     )
     public static int hudUpdateInterval = 20;
-    private static class HUDUpdateIntervalValidator extends Validator<Integer> {
-        @Override
-        public Integer validate(@Nullable CommandSource source, CarpetRule<Integer> changingRule, Integer newValue, String userInput) {
-            if (newValue >= 1 && newValue <= 2000) {
-                return newValue;
-            }
-            return null;
-        }
-    }
 
     @Rule(desc = "Mining blocks while sneaking and subscribed to /log carefulBreak will place them in your inventory ", categories = FEATURE)
     public static boolean carefulBreak = false;
