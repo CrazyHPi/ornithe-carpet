@@ -1,7 +1,5 @@
 package carpet.fakes;
 
-import carpet.helpers.TickRateManager;
+public interface WorldF extends LevelInterface {
 
-public interface WorldF {
-    TickRateManager tickRateManager();
 }
