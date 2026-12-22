@@ -525,6 +525,18 @@ public class CarpetSettings {
     )
     public static String commandTick = "ops";
 
+    @Rule(
+            desc = "Enables /profile command to monitor game performance",
+            extra = {
+                    "subset of /tick command capabilities",
+                    "can use different permission level then /tick",
+                    "enabled to everyone by default"
+            },
+            categories = COMMAND,
+            validators = CarpetPermissionLevel.class,
+            options = {"ops", "0", "2", "4"}
+    )
+    public static String commandProfile = "0";
 
     @Rule(desc = "Enables /log command to monitor events via chat and overlays", categories = COMMAND)
     public static String commandLog = "true";

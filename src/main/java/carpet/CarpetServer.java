@@ -79,6 +79,7 @@ public class CarpetServer {
         registry.register(new ChunkCommand());
         registry.register(new TickCommand());
         registry.register(new PlayerCommand());
+        registry.register(new ProfileCommand());
 
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             registry.register(new TestCommand());
