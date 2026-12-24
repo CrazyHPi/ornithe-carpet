@@ -122,6 +122,10 @@
     "tick.freeze.ServerChunkCacheMixin",
     "tick.freeze.ServerWorldMixin",
     "tick.freeze.WorldMixin",
+    "tick.phase.MinecraftServerMixin",
+    "tick.phase.ServerWorldMixin",
+    "tick.phase.TheEndDimensionMixin",
+    "tick.phase.WorldMixin",
     "tick.rate.MinecraftServerMixin",
     "tick.superhot.ServerPlayNetworkHandlerMixin"
   ],
