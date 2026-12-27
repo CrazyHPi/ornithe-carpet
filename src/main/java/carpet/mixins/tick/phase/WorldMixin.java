@@ -35,6 +35,18 @@ public abstract class WorldMixin {
     @Inject(
             method = "tickEntities",
             at = @At(
+                    value = "INVOKE_STRING",
+                    target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V",
+                    args = "ldc=remove"
+            )
+    )
+    private void entityUnload(CallbackInfo ci) {
+        TickPhase.ENTITY_UNLOAD.swap();
+    }
+
+    @Inject(
+            method = "tickEntities",
+            at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/World;tickPlayers()V"
             )
