@@ -1,6 +1,9 @@
 package carpet.mixins.lifecycle;
 
 import carpet.CarpetServer;
+import carpet.helpers.profiler.CarpetProfiler;
+import carpet.helpers.profiler.ProfiledPhase;
+import carpet.helpers.profiler.ProfilerToken;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.gen.WorldGeneratorType;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,7 +37,9 @@ public abstract class MinecraftServerMixin {
             )
     )
     private void tick(CallbackInfo ci) {
+        ProfilerToken current = CarpetProfiler.start_section(null, ProfiledPhase.CARPET, CarpetProfiler.TYPE.GENERAL);
         CarpetServer.tick((MinecraftServer) (Object) this);
+        CarpetProfiler.end_current_section(current);
     }
 
     @Inject(method = "shutdown", at = @At("HEAD"))
