@@ -33,7 +33,7 @@ public abstract class WorldMixin {
             try {
                 original.call(instance, world, blockPos, block, pos);
             } catch (StackOverflowError e) {
-                throw new ThrowableSuppression.StackOverflowSuppression(e.getMessage(), world, pos);
+                throw new ThrowableSuppression.StackOverflowSuppression(e.getMessage(), world, blockPos);
             }
         } else {
             original.call(instance, world, blockPos, block, pos);
